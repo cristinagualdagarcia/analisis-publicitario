@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EconoVida · Sesión 7 · Ficha de Análisis Publicitario</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --viu:#F26522; --viu-d:#C4501A; --viu-cl:#FEE8DC;
+  --verde:#1A7A4A; --verde-cl:#D4EDDA;
+  --azul:#1A5276; --azul-cl:#D6EAF8;
+  --morado:#6C3483; --morado-cl:#E8DAEF;
+  --rojo:#C0392B; --rojo-cl:#FADBD8;
+  --gris:#F7F7F7; --borde:#DDDDDD; --texto:#1A2332;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#ececec;color:var(--texto)}
+
+/* ── NAV ── */
+.nav{background:var(--viu);padding:11px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:white}
+.nav-logo span{color:rgba(255,255,255,.45)}
+.nav-tabs{display:flex;gap:8px}
+.tab-btn{font-family:'Syne',sans-serif;font-weight:700;font-size:11px;padding:6px 18px;border-radius:16px;border:2px solid rgba(255,255,255,.35);color:white;background:transparent;cursor:pointer;transition:all .2s}
+.tab-btn.active,.tab-btn:hover{background:rgba(255,255,255,.22);border-color:white}
+.nav-print{font-family:'Syne',sans-serif;font-weight:700;font-size:11px;padding:6px 16px;border-radius:14px;background:rgba(255,255,255,.15);color:white;border:none;cursor:pointer}
+
+/* ── VERSIONES ── */
+.version{display:none;max-width:860px;margin:24px auto;padding:0 18px 50px}
+.version.visible{display:block}
+
+/* ── CABECERA FICHA ── */
+.cab-ficha{border-radius:12px;padding:18px 22px;margin-bottom:16px;color:white}
+.cf-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:10px}
+.cf-titulo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px}
+.cf-sub{font-size:11px;opacity:.8;margin-top:3px}
+.cf-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 14px;border-radius:20px;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;white-space:nowrap}
+.cf-datos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;background:rgba(255,255,255,.12);border-radius:8px;padding:10px 14px}
+.cf-campo label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;opacity:.7;display:block;margin-bottom:3px}
+.cf-campo input{width:100%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:5px 9px;color:white;font-family:'DM Sans',sans-serif;font-size:12px;outline:none}
+.cf-campo input::placeholder{color:rgba(255,255,255,.4)}
+
+.est .cab-ficha{background:linear-gradient(135deg,#C4501A,#F26522)}
+.neae .cab-ficha{background:linear-gradient(135deg,#6C3483,#9B59B6)}
+
+/* ── INSTRUCCIONES ── */
+.instruc{border-left:4px solid var(--viu);background:var(--viu-cl);border-radius:0 8px 8px 0;padding:10px 16px;margin-bottom:14px;font-size:12px;line-height:1.7}
+.instruc strong{color:var(--viu-d);font-weight:700}
+.neae .instruc{border-left-color:var(--morado);background:var(--morado-cl)}
+.neae .instruc strong{color:var(--morado)}
+
+/* ── TÉCNICAS (card de referencia) ── */
+.tecnicas-ref{background:white;border-radius:12px;padding:14px 18px;margin-bottom:14px;border:1.5px solid var(--borde)}
+.tr-titulo{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:var(--viu);margin-bottom:10px}
+.tr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tr-item{background:var(--gris);border-radius:8px;padding:8px 10px;border:1px solid var(--borde)}
+.tr-name{font-size:11px;font-weight:700;color:var(--texto);margin-bottom:2px}
+.tr-desc{font-size:10px;color:#666;line-height:1.4}
+.tr-emoji{font-size:16px;float:right;margin-top:-2px}
+
+/* ── ANUNCIO CARD ── */
+.anuncio{background:white;border-radius:12px;overflow:hidden;margin-bottom:14px;border:1.5px solid var(--borde);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.anuncio-hdr{padding:12px 18px;display:flex;align-items:center;gap:12px}
+.anuncio-num{width:32px;height:32px;min-width:32px;border-radius:8px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:15px;color:white}
+.anuncio-tit{font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:white}
+.anuncio-sub{font-size:11px;color:rgba(255,255,255,.75);margin-top:1px}
+
+.an1 .anuncio-hdr{background:linear-gradient(135deg,#1A5276,#2980B9)}
+.an2 .anuncio-hdr{background:linear-gradient(135deg,#1A7A4A,#27AE60)}
+.an3 .anuncio-hdr{background:linear-gradient(135deg,#7D6608,#D4AC0D)}
+
+.anuncio-sit{background:#f9f9f9;border-bottom:1px solid #eee;padding:10px 18px;font-size:12px;line-height:1.7;color:#444}
+.anuncio-sit strong{color:var(--texto);font-weight:700}
+.anuncio-body{padding:14px 18px}
+
+/* ── CAMPOS ── */
+.campo{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.campo label{font-size:10px;font-weight:700;color:var(--viu-d);text-transform:uppercase;letter-spacing:.6px}
+.campo input,.campo textarea,.campo select{font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 11px;border:1.5px solid var(--borde);border-radius:7px;color:var(--texto);outline:none;transition:border-color .2s;background:white}
+.campo input:focus,.campo textarea:focus{border-color:var(--viu)}
+.campo textarea{resize:vertical;min-height:70px;line-height:1.6}
+.campo textarea.sm{min-height:50px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+/* ── TÉCNICAS CHECK ── */
+.tecnicas-check{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.tcheck{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1.5px solid var(--borde);border-radius:7px;cursor:pointer;font-size:12px;transition:all .15s;background:var(--gris)}
+.tcheck:hover,.tcheck.sel{border-color:var(--viu);background:var(--viu-cl)}
+.tcheck input{accent-color:var(--viu);width:14px;height:14px}
+.tcheck span{font-weight:600;color:var(--viu-d)}
+
+/* ── SEMÁFORO (NEAE) ── */
+.semaforo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.sema-item{border-radius:8px;padding:10px 12px;border:2px solid transparent;cursor:pointer;transition:all .2s}
+.sema-item:hover{transform:translateY(-1px)}
+.sema-si{background:#D4EDDA;border-color:#27AE60}
+.sema-no{background:#FADBD8;border-color:#C0392B}
+.sema-ns{background:#FEF9E7;border-color:#D4AC0D}
+.sema-emoji{font-size:22px;text-align:center;display:block;margin-bottom:4px}
+.sema-txt{font-size:11px;font-weight:700;text-align:center;color:var(--texto)}
+
+/* ── ESCALA 1-5 ── */
+.escala{display:flex;gap:6px;align-items:center;margin-bottom:12px}
+.escala-lbl{font-size:11px;color:#888;flex-shrink:0}
+.escala-btns{display:flex;gap:4px}
+.esc-btn{width:34px;height:34px;border-radius:50%;border:2px solid var(--borde);background:white;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;color:#999}
+.esc-btn:hover,.esc-btn.sel{background:var(--viu);border-color:var(--viu);color:white}
+
+/* ── REFLEXIÓN FAMILIAR ── */
+.refamiliar{background:linear-gradient(135deg,var(--viu-cl),white);border:1.5px solid var(--viu);border-radius:10px;padding:12px 16px;margin-bottom:12px}
+.rfam-tit{font-family:'Syne',sans-serif;font-weight:800;font-size:12px;color:var(--viu-d);margin-bottom:8px}
+.rfam-sub{font-size:11px;color:#777;margin-bottom:8px;line-height:1.5}
+
+/* ── GLOSARIO NEAE ── */
+.glosario{background:var(--morado-cl);border:1.5px solid var(--morado);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.glos-tit{font-family:'Syne',sans-serif;font-weight:800;font-size:12px;color:var(--morado);margin-bottom:8px}
+.glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.glos-item{font-size:11px;line-height:1.5}
+.glos-item strong{color:var(--morado);font-weight:700}
+
+/* ── RESUMEN FINAL ── */
+.resumen{background:var(--texto);border-radius:12px;padding:16px 20px;margin-bottom:14px;color:white}
+.res-tit{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;margin-bottom:12px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.8px}
+.res-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.res-bloque{background:rgba(255,255,255,.08);border-radius:8px;padding:10px 12px}
+.res-bloque-tit{font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.res-bloque textarea{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:6px 9px;color:white;font-family:'DM Sans',sans-serif;font-size:12px;resize:none;height:60px;outline:none}
+
+/* ── BTNS ── */
+.btns{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.btn{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;padding:10px 24px;border-radius:9px;border:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:white;color:var(--viu);border:2px solid var(--viu)}
+.btn-r{background:white;color:#999;border:1.5px solid var(--borde)}
+
+/* ── ANDAMIAJE NEAE ── */
+.andamiaje{background:#f0f0f0;border-left:3px solid var(--morado);border-radius:0 7px 7px 0;padding:7px 12px;margin-bottom:8px;font-size:11px;color:#555;line-height:1.6}
+.andamiaje strong{color:var(--morado)}
+.inicio-frase{background:var(--morado-cl);border:1px dashed var(--morado);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--morado);margin-bottom:6px;font-style:italic}
+
+@media print{
+  .nav,.btns{display:none!important}
+  .version{display:block!important;margin:0;padding:0}
+  .version.neae{display:none!important}
+  body{background:white}
+  @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-logo">Econo<span>Vida</span> <span style="font-size:11px;opacity:.5;font-weight:400">· Sesión 7 · Análisis Publicitario</span></div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="ver('est',this)">📋 Versión estándar</button>
+    <button class="tab-btn" onclick="ver('neae',this)">♿ Versión NEAE</button>
+  </div>
+  <button class="nav-print" onclick="window.print()">🖨️ Imprimir</button>
+</div>
+
+<!-- ════════════════════════════════
+     VERSIÓN ESTÁNDAR
+════════════════════════════════ -->
+<div class="version est visible" id="v-est">
+
+  <!-- CABECERA -->
+  <div class="cab-ficha">
+    <div class="cf-top">
+      <div>
+        <div class="cf-titulo">Ficha de Análisis Publicitario</div>
+        <div class="cf-sub">Sesión 7 · Taller de Emprendimiento y Finanzas Personales · 3.º ESO · IES Miguel Hernández, Ocaña (Toledo)</div>
+      </div>
+      <div class="cf-badge">🔍 Versión estándar</div>
+    </div>
+    <div class="cf-datos">
+      <div class="cf-campo"><label>Familia asignada</label><input type="text" placeholder="Familia..."></div>
+      <div class="cf-campo"><label>Nombre del equipo</label><input type="text" placeholder="Nombre..."></div>
+      <div class="cf-campo"><label>Fecha</label><input type="text" placeholder="dd/mm/aaaa"></div>
+    </div>
+  </div>
+
+  <!-- INSTRUCCIONES -->
+  <div class="instruc">
+    <strong>Instrucciones:</strong> Analizad los tres anuncios siguientes aplicando los criterios trabajados en clase. Para cada anuncio debéis: (1) identificar qué técnicas publicitarias emplea, (2) distinguir qué información económica objetiva aporta y qué oculta, y (3) valorar si el anuncio permite tomar una decisión de compra fundamentada. Completad también la reflexión familiar al final de cada anuncio.
+  </div>
+
+  <!-- REFERENCIA DE TÉCNICAS -->
+  <div class="tecnicas-ref">
+    <div class="tr-titulo">📚 Técnicas publicitarias — recordatorio</div>
+    <div class="tr-grid">
+      <div class="tr-item"><div class="tr-emoji">🏷️</div><div class="tr-name">Precio psicológico</div><div class="tr-desc">Precios como 9,99 € en lugar de 10 € para parecer más baratos.</div></div>
+      <div class="tr-item"><div class="tr-emoji">⏱️</div><div class="tr-name">Urgencia artificial</div><div class="tr-desc">Cuenta atrás o "últimas horas" para presionar la compra impulsiva.</div></div>
+      <div class="tr-item"><div class="tr-emoji">📉</div><div class="tr-name">Escasez simulada</div><div class="tr-desc">"Solo quedan 3 unidades" para crear sensación de oportunidad única.</div></div>
+      <div class="tr-item"><div class="tr-emoji">🎯</div><div class="tr-name">Precio de referencia</div><div class="tr-desc">Precio anterior tachado cuya veracidad no siempre es real.</div></div>
+      <div class="tr-item"><div class="tr-emoji">❤️</div><div class="tr-name">Apelación emocional</div><div class="tr-desc">Asocia el producto a valores como familia, éxito o felicidad.</div></div>
+      <div class="tr-item"><div class="tr-emoji">👥</div><div class="tr-name">Prueba social</div><div class="tr-desc">"Más de 1 millón de clientes" para generar confianza por imitación.</div></div>
+    </div>
+  </div>
+
+  <!-- ANUNCIO 1 -->
+  <div class="anuncio an1">
+    <div class="anuncio-hdr">
+      <div class="anuncio-num">1</div>
+      <div>
+        <div class="anuncio-tit">Anuncio 1 — Smartphone en oferta flash</div>
+        <div class="anuncio-sub">Tienda online · Tecnología</div>
+      </div>
+    </div>
+    <div class="anuncio-sit">
+      <strong>📣 Descripción del anuncio:</strong> "¡OFERTA FLASH 24H! Smartphone XPro 256GB — ANTES: <s>549 €</s> AHORA: <strong>279 €</strong> (49% DTO). ⭐⭐⭐⭐⭐ +18.000 valoraciones. ¡Solo quedan 7 unidades! Envío gratis. Garantía del fabricante."
+    </div>
+    <div class="anuncio-body">
+      <div class="g2">
+        <div class="campo"><label>¿Qué información económica objetiva aporta?</label><textarea placeholder="Escribe aquí la información real y verificable que aparece en el anuncio..."></textarea></div>
+        <div class="campo"><label>¿Qué información económica relevante oculta?</label><textarea placeholder="Escribe qué datos importantes para tomar la decisión NO aparecen..."></textarea></div>
+      </div>
+      <div class="campo"><label>Técnicas publicitarias identificadas (marcad todas las que aparecen)</label></div>
+      <div class="tecnicas-check">
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🏷️ Precio psicológico</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>⏱️ Urgencia artificial</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>📉 Escasez simulada</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🎯 Precio de referencia inflado</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>❤️ Apelación emocional</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>👥 Prueba social</span></label>
+      </div>
+      <div class="campo"><label>¿La técnica más eficaz? ¿Por qué funciona aunque lo sepamos?</label><textarea class="sm"></textarea></div>
+      <div class="campo"><label>¿Con la información del anuncio es posible tomar una decisión de compra fundamentada?</label>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <label class="tcheck" onclick="toggleT(this)" style="flex:1"><input type="radio" name="dec1"> ✅ Sí, la información es suficiente</label>
+          <label class="tcheck" onclick="toggleT(this)" style="flex:1"><input type="radio" name="dec1"> ❌ No, faltan datos esenciales</label>
+          <label class="tcheck" onclick="toggleT(this)" style="flex:1"><input type="radio" name="dec1"> ⚠️ Parcialmente, con reservas</label>
+        </div>
+      </div>
+      <div class="refamiliar">
+        <div class="rfam-tit">🏠 Reflexión familiar — aplicad a vuestro perfil</div>
+        <div class="rfam-sub">Teniendo en cuenta el presupuesto disponible de vuestra familia ficticia, ¿esta técnica os afectaría especialmente? ¿Compraríais este producto? ¿Por qué?</div>
+        <div class="campo"><label>Vuestra respuesta</label><textarea class="sm"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANUNCIO 2 -->
+  <div class="anuncio an2">
+    <div class="anuncio-hdr">
+      <div class="anuncio-num">2</div>
+      <div>
+        <div class="anuncio-tit">Anuncio 2 — Supermercado: "La compra inteligente"</div>
+        <div class="anuncio-sub">Alimentación · Gran superficie</div>
+      </div>
+    </div>
+    <div class="anuncio-sit">
+      <strong>📣 Descripción del anuncio:</strong> "Ahorra como las familias que lo tienen claro. 🛒 Cesta de la compra semanal completa por solo <strong>49,90 €</strong> — ¡La solución para familias como la tuya! Incluye: frutas, verduras, carnes, lácteos y más. Miles de familias ya confían en nosotros cada semana. Primera compra: <strong>10 € de descuento</strong> con código FAMILIA10."
+    </div>
+    <div class="anuncio-body">
+      <div class="g2">
+        <div class="campo"><label>¿Qué información económica objetiva aporta?</label><textarea></textarea></div>
+        <div class="campo"><label>¿Qué información económica relevante oculta?</label><textarea></textarea></div>
+      </div>
+      <div class="campo"><label>Técnicas publicitarias identificadas</label></div>
+      <div class="tecnicas-check">
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🏷️ Precio psicológico</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>⏱️ Urgencia artificial</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>📉 Escasez simulada</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🎯 Precio de referencia inflado</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>❤️ Apelación emocional</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>👥 Prueba social</span></label>
+      </div>
+      <div class="campo"><label>¿La técnica más eficaz? ¿Por qué funciona aunque lo sepamos?</label><textarea class="sm"></textarea></div>
+      <div class="campo"><label>¿Con la información del anuncio es posible tomar una decisión de compra fundamentada?</label>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <label class="tcheck" onclick="toggleT(this)" style="flex:1"><input type="radio" name="dec2"> ✅ Sí, la información es suficiente</label>
+          <label class="tcheck" onclick="toggleT(this)" style="flex:1"><input type="radio" name="dec2"> ❌ No, faltan datos esenciales</label>
+          <label class="tcheck" onclick="toggleT(this)" style="flex:1"><input type="radio" name="dec2"> ⚠️ Parcialmente, con reservas</label>
+        </div>
+      </div>
+      <div class="refamiliar">
+        <div class="rfam-tit">🏠 Reflexión familiar — aplicad a vuestro perfil</div>
+        <div class="rfam-sub">¿Esta técnica sería especialmente eficaz con vuestra familia teniendo en cuenta su presupuesto disponible? ¿Cómo afecta la apelación emocional a familias con presupuesto ajustado?</div>
+        <div class="campo"><label>Vuestra respuesta</label><textarea class="sm"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANUNCIO 3 -->
+  <div class="anuncio an3">
+    <div class="anuncio-hdr">
+      <div class="anuncio-num">3</div>
+      <div>
+        <div class="anuncio-tit">Anuncio 3 — Plataforma de streaming</div>
+        <div class="anuncio-sub">Ocio digital · Suscripción mensual</div>
+      </div>
+    </div>
+    <div class="anuncio-sit">
+      <strong>📣 Descripción del anuncio:</strong> "🎬 CineMax Premium — <strong>Primer mes GRATIS</strong>, después solo <strong>7,99 €/mes</strong>. +10.000 películas y series. ¡Sin permanencia, cancela cuando quieras! La plataforma favorita de más de 5 millones de usuarios en España. Disponible en todos tus dispositivos. Oferta por tiempo limitado."
+    </div>
+    <div class="anuncio-body">
+      <div class="g2">
+        <div class="campo"><label>¿Qué información económica objetiva aporta?</label><textarea></textarea></div>
+        <div class="campo"><label>¿Qué información económica relevante oculta?</label><textarea></textarea></div>
+      </div>
+      <div class="campo"><label>Técnicas publicitarias identificadas</label></div>
+      <div class="tecnicas-check">
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🏷️ Precio psicológico</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>⏱️ Urgencia artificial</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>📉 Escasez simulada</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🎯 Precio de referencia inflado</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>❤️ Apelación emocional</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>👥 Prueba social</span></label>
+      </div>
+      <div class="campo"><label>¿La técnica más eficaz? ¿Por qué funciona aunque lo sepamos?</label><textarea class="sm"></textarea></div>
+      <div class="campo"><label>¿Con la información del anuncio es posible tomar una decisión de compra fundamentada?</label>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <label class="tcheck" onclick="toggleT(this)" style="flex:1"><input type="radio" name="dec3"> ✅ Sí, la información es suficiente</label>
+          <label class="tcheck" onclick="toggleT(this)" style="flex:1"><input type="radio" name="dec3"> ❌ No, faltan datos esenciales</label>
+          <label class="tcheck" onclick="toggleT(this)" style="flex:1"><input type="radio" name="dec3"> ⚠️ Parcialmente, con reservas</label>
+        </div>
+      </div>
+      <div class="refamiliar">
+        <div class="rfam-tit">🏠 Reflexión familiar — aplicad a vuestro perfil</div>
+        <div class="rfam-sub">¿Esta suscripción encaja en el presupuesto de vuestra familia? ¿Es una necesidad o un deseo? ¿Cuánto supondría al año sobre el presupuesto libre mensual?</div>
+        <div class="campo"><label>Vuestra respuesta</label><textarea class="sm"></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMEN FINAL -->
+  <div class="resumen">
+    <div class="res-tit">📊 Resumen del análisis — conclusiones del equipo</div>
+    <div class="res-grid">
+      <div class="res-bloque"><div class="res-bloque-tit">Técnica más usada en los 3 anuncios</div><textarea placeholder="¿Qué técnica aparece más veces?"></textarea></div>
+      <div class="res-bloque"><div class="res-bloque-tit">Técnica más peligrosa para nuestra familia</div><textarea placeholder="¿Cuál os afectaría más y por qué?"></textarea></div>
+      <div class="res-bloque"><div class="res-bloque-tit">¿Cómo podemos protegernos?</div><textarea placeholder="¿Qué haréis diferente al analizar una oferta?"></textarea></div>
+    </div>
+  </div>
+
+  <div class="btns">
+    <button class="btn btn-r" onclick="limpiarForm('v-est')">🔄 Limpiar</button>
+    <button class="btn btn-p" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     VERSIÓN NEAE
+════════════════════════════════ -->
+<div class="version neae" id="v-neae">
+
+  <!-- CABECERA -->
+  <div class="cab-ficha">
+    <div class="cf-top">
+      <div>
+        <div class="cf-titulo">Ficha de Análisis Publicitario</div>
+        <div class="cf-sub">Sesión 7 · Taller de Emprendimiento y Finanzas Personales · 3.º ESO · IES Miguel Hernández, Ocaña (Toledo)</div>
+      </div>
+      <div class="cf-badge">♿ Versión adaptada NEAE</div>
+    </div>
+    <div class="cf-datos">
+      <div class="cf-campo"><label>Mi nombre</label><input type="text" placeholder="Tu nombre..."></div>
+      <div class="cf-campo"><label>Mi familia</label><input type="text" placeholder="Familia..."></div>
+      <div class="cf-campo"><label>Fecha</label><input type="text" placeholder="dd/mm/aaaa"></div>
+    </div>
+  </div>
+
+  <!-- INSTRUCCIONES SIMPLIFICADAS -->
+  <div class="instruc">
+    <strong>¿Qué voy a hacer?</strong> Voy a analizar 3 anuncios paso a paso. Para cada uno tengo que: (1) marcar qué trucos usa la publicidad, (2) decir qué información da y qué esconde, y (3) pensar si mi familia debería comprar ese producto.
+  </div>
+
+  <!-- GLOSARIO -->
+  <div class="glosario">
+    <div class="glos-tit">📖 Glosario — palabras clave</div>
+    <div class="glos-grid">
+      <div class="glos-item"><strong>Precio psicológico:</strong> poner 9,99 € en vez de 10 € para parecer más barato</div>
+      <div class="glos-item"><strong>Urgencia artificial:</strong> decir "¡solo hoy!" para que compres sin pensar</div>
+      <div class="glos-item"><strong>Escasez simulada:</strong> "quedan pocas unidades" para que tengas miedo de perdértelo</div>
+      <div class="glos-item"><strong>Precio de referencia:</strong> el precio tachado que a veces no es el precio real anterior</div>
+      <div class="glos-item"><strong>Apelación emocional:</strong> usar sentimientos (familia, felicidad) para convencerte</div>
+      <div class="glos-item"><strong>Prueba social:</strong> "millones de personas lo usan" para que confíes por imitación</div>
+    </div>
+  </div>
+
+  <!-- ANUNCIO 1 NEAE -->
+  <div class="anuncio an1">
+    <div class="anuncio-hdr">
+      <div class="anuncio-num">1</div>
+      <div>
+        <div class="anuncio-tit">Anuncio 1 — Smartphone en oferta flash</div>
+        <div class="anuncio-sub">Tienda online · Tecnología</div>
+      </div>
+    </div>
+    <div class="anuncio-sit">
+      <strong>📣 El anuncio dice:</strong> "¡OFERTA FLASH 24H! Smartphone XPro 256GB — ANTES: <s>549 €</s> AHORA: <strong>279 €</strong> (49% DTO). ⭐⭐⭐⭐⭐ +18.000 valoraciones. ¡Solo quedan 7 unidades! Envío gratis."
+    </div>
+    <div class="anuncio-body">
+
+      <div class="andamiaje">📌 <strong>Paso 1:</strong> Marca los trucos que usa este anuncio (puede haber más de uno).</div>
+      <div class="tecnicas-check">
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🏷️ Precio psicológico (279 en vez de 280)</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>⏱️ Urgencia artificial (¡24 horas!)</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>📉 Escasez simulada (solo 7 unidades)</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🎯 Precio de referencia (precio tachado)</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>❤️ Apelación emocional</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>👥 Prueba social (valoraciones)</span></label>
+      </div>
+
+      <div class="andamiaje">📌 <strong>Paso 2:</strong> ¿Qué información da el anuncio y qué esconde? Señala con 🟢 o 🔴.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <div style="background:#D4EDDA;border-radius:8px;padding:10px 12px">
+          <div style="font-size:11px;font-weight:700;color:#1A7A4A;margin-bottom:6px">🟢 Sí dice...</div>
+          <div style="font-size:11px;color:#444;line-height:1.8">
+            <label><input type="checkbox" style="accent-color:#27AE60"> El precio final (279 €)</label><br>
+            <label><input type="checkbox" style="accent-color:#27AE60"> El descuento porcentual (49%)</label><br>
+            <label><input type="checkbox" style="accent-color:#27AE60"> Que tiene envío gratis</label><br>
+            <label><input type="checkbox" style="accent-color:#27AE60"> Número de valoraciones</label>
+          </div>
+        </div>
+        <div style="background:#FADBD8;border-radius:8px;padding:10px 12px">
+          <div style="font-size:11px;font-weight:700;color:#C0392B;margin-bottom:6px">🔴 No dice...</div>
+          <div style="font-size:11px;color:#444;line-height:1.8">
+            <label><input type="checkbox" style="accent-color:#C0392B"> Si el precio anterior era real</label><br>
+            <label><input type="checkbox" style="accent-color:#C0392B"> Condiciones de garantía</label><br>
+            <label><input type="checkbox" style="accent-color:#C0392B"> Precio de la competencia</label><br>
+            <label><input type="checkbox" style="accent-color:#C0392B"> Si hay costes ocultos</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="andamiaje">📌 <strong>Paso 3:</strong> ¿Puedo tomar una decisión de compra con esta información?</div>
+      <div class="semaforo">
+        <div class="sema-item sema-si" onclick="selSema(this)"><span class="sema-emoji">✅</span><div class="sema-txt">Sí, tengo suficiente información</div></div>
+        <div class="sema-item sema-no" onclick="selSema(this)"><span class="sema-emoji">❌</span><div class="sema-txt">No, me faltan datos importantes</div></div>
+        <div class="sema-item sema-ns" onclick="selSema(this)"><span class="sema-emoji">⚠️</span><div class="sema-txt">Más o menos, tendría dudas</div></div>
+      </div>
+
+      <div class="andamiaje">📌 <strong>Paso 4:</strong> Piensa en tu familia y completa la frase.</div>
+      <div class="inicio-frase">Para la Familia __________, este anuncio sería (muy / poco / nada) peligroso porque...</div>
+      <div class="campo"><label>Tu respuesta</label><textarea class="sm"></textarea></div>
+
+    </div>
+  </div>
+
+  <!-- ANUNCIO 2 NEAE -->
+  <div class="anuncio an2">
+    <div class="anuncio-hdr">
+      <div class="anuncio-num">2</div>
+      <div>
+        <div class="anuncio-tit">Anuncio 2 — Supermercado: "La compra inteligente"</div>
+        <div class="anuncio-sub">Alimentación · Gran superficie</div>
+      </div>
+    </div>
+    <div class="anuncio-sit">
+      <strong>📣 El anuncio dice:</strong> "Ahorra como las familias que lo tienen claro. 🛒 Cesta de la compra semanal completa por solo <strong>49,90 €</strong>. ¡La solución para familias como la tuya! Miles de familias ya confían en nosotros. Primera compra: <strong>10 € de descuento</strong> con código FAMILIA10."
+    </div>
+    <div class="anuncio-body">
+
+      <div class="andamiaje">📌 <strong>Paso 1:</strong> Marca los trucos que usa este anuncio.</div>
+      <div class="tecnicas-check">
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🏷️ Precio psicológico (49,90 en vez de 50)</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>⏱️ Urgencia artificial</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>📉 Escasez simulada</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🎯 Precio de referencia</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>❤️ Apelación emocional (familia)</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>👥 Prueba social (miles de familias)</span></label>
+      </div>
+
+      <div class="andamiaje">📌 <strong>Paso 2:</strong> Señala qué dice y qué esconde el anuncio.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <div style="background:#D4EDDA;border-radius:8px;padding:10px 12px">
+          <div style="font-size:11px;font-weight:700;color:#1A7A4A;margin-bottom:6px">🟢 Sí dice...</div>
+          <div style="font-size:11px;color:#444;line-height:1.8">
+            <label><input type="checkbox" style="accent-color:#27AE60"> El precio de la cesta (49,90 €)</label><br>
+            <label><input type="checkbox" style="accent-color:#27AE60"> Que hay un descuento de 10 €</label><br>
+            <label><input type="checkbox" style="accent-color:#27AE60"> Que incluye varios productos</label>
+          </div>
+        </div>
+        <div style="background:#FADBD8;border-radius:8px;padding:10px 12px">
+          <div style="font-size:11px;font-weight:700;color:#C0392B;margin-bottom:6px">🔴 No dice...</div>
+          <div style="font-size:11px;color:#444;line-height:1.8">
+            <label><input type="checkbox" style="accent-color:#C0392B"> Qué productos concretos incluye</label><br>
+            <label><input type="checkbox" style="accent-color:#C0392B"> Si los precios son más baratos</label><br>
+            <label><input type="checkbox" style="accent-color:#C0392B"> Gastos de envío y condiciones</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="andamiaje">📌 <strong>Paso 3:</strong> ¿Puedo decidir con esta información?</div>
+      <div class="semaforo">
+        <div class="sema-item sema-si" onclick="selSema(this)"><span class="sema-emoji">✅</span><div class="sema-txt">Sí, tengo suficiente información</div></div>
+        <div class="sema-item sema-no" onclick="selSema(this)"><span class="sema-emoji">❌</span><div class="sema-txt">No, me faltan datos importantes</div></div>
+        <div class="sema-item sema-ns" onclick="selSema(this)"><span class="sema-emoji">⚠️</span><div class="sema-txt">Más o menos, tendría dudas</div></div>
+      </div>
+
+      <div class="andamiaje">📌 <strong>Paso 4:</strong> ¿Afecta la palabra "familia" en el anuncio a tu decisión? Completa.</div>
+      <div class="inicio-frase">Cuando el anuncio dice "para familias como la tuya" me hace sentir... y eso (me ayuda / no me ayuda) a tomar una buena decisión porque...</div>
+      <div class="campo"><label>Tu respuesta</label><textarea class="sm"></textarea></div>
+    </div>
+  </div>
+
+  <!-- ANUNCIO 3 NEAE -->
+  <div class="anuncio an3">
+    <div class="anuncio-hdr">
+      <div class="anuncio-num">3</div>
+      <div>
+        <div class="anuncio-tit">Anuncio 3 — Plataforma de streaming</div>
+        <div class="anuncio-sub">Ocio digital · Suscripción mensual</div>
+      </div>
+    </div>
+    <div class="anuncio-sit">
+      <strong>📣 El anuncio dice:</strong> "🎬 CineMax Premium — <strong>Primer mes GRATIS</strong>, después solo <strong>7,99 €/mes</strong>. +10.000 películas. ¡Sin permanencia! La plataforma favorita de más de 5 millones de usuarios. Oferta por tiempo limitado."
+    </div>
+    <div class="anuncio-body">
+
+      <div class="andamiaje">📌 <strong>Paso 1:</strong> Marca los trucos que usa este anuncio.</div>
+      <div class="tecnicas-check">
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🏷️ Precio psicológico (7,99 €)</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>⏱️ Urgencia artificial (tiempo limitado)</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>📉 Escasez simulada</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>🎯 Precio de referencia</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>❤️ Apelación emocional</span></label>
+        <label class="tcheck" onclick="toggleT(this)"><input type="checkbox"><span>👥 Prueba social (5 millones)</span></label>
+      </div>
+
+      <div class="andamiaje">📌 <strong>Paso 2:</strong> Calcula cuánto costaría al año para tu familia.</div>
+      <div style="background:#FEF9E7;border:1.5px solid #D4AC0D;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px">
+        <div style="font-weight:700;color:#7D6608;margin-bottom:6px">🔢 Calculadora rápida</div>
+        <div style="color:#555;line-height:2">
+          Mes 1: <strong>0 €</strong> (gratis)<br>
+          Meses 2-12: 7,99 € × 11 = <strong>_______ €</strong><br>
+          <strong>Coste total 1er año = _______ €</strong><br>
+          ¿Cuántos días de gasto en alimentación equivale eso para mi familia?
+        </div>
+      </div>
+
+      <div class="andamiaje">📌 <strong>Paso 3:</strong> ¿Es una necesidad o un deseo para mi familia?</div>
+      <div class="semaforo">
+        <div class="sema-item sema-si" onclick="selSema(this)"><span class="sema-emoji">🍞</span><div class="sema-txt">Es una necesidad básica</div></div>
+        <div class="sema-item sema-ns" onclick="selSema(this)"><span class="sema-emoji">🤔</span><div class="sema-txt">Depende del presupuesto</div></div>
+        <div class="sema-item sema-no" onclick="selSema(this)"><span class="sema-emoji">🎮</span><div class="sema-txt">Es un deseo, no es esencial</div></div>
+      </div>
+
+      <div class="andamiaje">📌 <strong>Paso 4:</strong> Completa la frase sobre tu familia.</div>
+      <div class="inicio-frase">Para la Familia __________, contratar este streaming (sería / no sería) una buena decisión porque el presupuesto libre mensual es de _____ € y...</div>
+      <div class="campo"><label>Tu respuesta</label><textarea class="sm"></textarea></div>
+    </div>
+  </div>
+
+  <!-- REFLEXIÓN FINAL NEAE -->
+  <div class="resumen">
+    <div class="res-tit">💡 Lo que he aprendido hoy</div>
+    <div class="res-grid">
+      <div class="res-bloque"><div class="res-bloque-tit">El truco más usado es...</div><textarea placeholder="Escribe qué técnica aparece más en los 3 anuncios"></textarea></div>
+      <div class="res-bloque"><div class="res-bloque-tit">El truco más peligroso para mi familia es...</div><textarea placeholder="¿Cuál te afectaría más y por qué?"></textarea></div>
+      <div class="res-bloque"><div class="res-bloque-tit">La próxima vez que vea un anuncio voy a...</div><textarea placeholder="¿Qué harás diferente?"></textarea></div>
+    </div>
+  </div>
+
+  <div class="btns">
+    <button class="btn btn-r" onclick="limpiarForm('v-neae')">🔄 Limpiar</button>
+    <button class="btn btn-p" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+  </div>
+</div>
+
+<script>
+function ver(id, btn) {
+  document.querySelectorAll('.version').forEach(v => v.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('v-' + id).classList.add('visible');
+  btn.classList.add('active');
+}
+function toggleT(el) {
+  el.classList.toggle('sel');
+  const inp = el.querySelector('input');
+  if (inp) inp.checked = el.classList.contains('sel');
+}
+function selSema(el) {
+  const parent = el.closest('.semaforo');
+  parent.querySelectorAll('.sema-item').forEach(s => s.style.opacity = '.4');
+  el.style.opacity = '1';
+  el.style.transform = 'scale(1.05)';
+}
+function limpiarForm(id) {
+  const f = document.getElementById(id);
+  f.querySelectorAll('input[type=text]').forEach(i => i.value = '');
+  f.querySelectorAll('textarea').forEach(t => t.value = '');
+  f.querySelectorAll('.tcheck.sel,.tcheck input:checked').forEach(e => {
+    if (e.classList.contains('tcheck')) { e.classList.remove('sel'); }
+    if (e.type === 'checkbox' || e.type === 'radio') { e.checked = false; }
+  });
+  f.querySelectorAll('.sema-item').forEach(s => { s.style.opacity = '1'; s.style.transform = ''; });
+  f.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false);
+}
+</script>
+</body>
+</html>
